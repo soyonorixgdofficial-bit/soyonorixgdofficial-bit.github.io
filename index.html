@@ -7,44 +7,164 @@
   <link rel="icon" type="image/png" href="./icono.png?v=2">
   <link rel="shortcut icon" type="image/png" href="./icono.png?v=2">
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      background-color: #121212;
-      color: #ffffff;
-      font-family: system-ui, sans-serif;
+      background: linear-gradient(180deg, #0078d7 0%, #38bdf8 45%, #84cc16 80%, #4d7c0f 100%);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      position: relative;
     }
-    .tarjeta {
-      background: #1e1e1e;
-      padding: 40px;
-      border-radius: 16px;
-      text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      max-width: 400px;
+
+    /* Burbujas decorativas de fondo */
+    .burbuja {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1) 60%, rgba(255, 255, 255, 0.4) 100%);
+      box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.6), 0 4px 15px rgba(0, 0, 0, 0.1);
+      animation: flotar 12s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    .b1 { width: 120px; height: 120px; top: 10%; left: 15%; animation-duration: 10s; }
+    .b2 { width: 80px; height: 80px; bottom: 15%; right: 20%; animation-duration: 14s; }
+    .b3 { width: 160px; height: 160px; top: 55%; left: 8%; animation-duration: 16s; }
+    .b4 { width: 60px; height: 60px; top: 20%; right: 15%; animation-duration: 9s; }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-25px) scale(1.05); }
+    }
+
+    /* Ventana estilo Aero Glass */
+    .ventana-aero {
+      position: relative;
+      z-index: 10;
       width: 90%;
+      max-width: 420px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.65) 0%,
+        rgba(255, 255, 255, 0.25) 48%,
+        rgba(255, 255, 255, 0.15) 50%,
+        rgba(255, 255, 255, 0.4) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 
+        0 15px 35px rgba(0, 50, 100, 0.35),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      padding: 25px;
+      text-align: center;
     }
-    h1 { margin-top: 0; color: #4ade80; font-size: 1.5rem; }
-    p { color: #a1a1aa; line-height: 1.5; }
-    audio {
-      margin-top: 20px;
+
+    /* Barra superior tipo ventana Vista */
+    .barra-titulo {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #03396c;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      letter-spacing: 0.5px;
+    }
+
+    /* Carátula con brillo de cristal */
+    .caratula-contenedor {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 18px auto;
+      border-radius: 16px;
+      padding: 6px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.2));
+      box-shadow: 0 8px 20px rgba(0, 60, 120, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .caratula-contenedor img {
       width: 100%;
-      border-radius: 8px;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 11px;
+      display: block;
+    }
+
+    /* Reflejo diagonal sobre la portada */
+    .caratula-contenedor::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 50%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 100%);
+      border-radius: 16px 16px 50% 50% / 16px 16px 20px 20px;
+      pointer-events: none;
+    }
+
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.5rem;
+      color: #022c54;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95);
+    }
+
+    p {
+      margin: 0 0 20px 0;
+      font-size: 0.95rem;
+      color: #064e3b;
+      font-weight: 500;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    /* Reproductor estilizado */
+    .caja-audio {
+      background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(220,242,255,0.75) 100%);
+      padding: 10px;
+      border-radius: 30px;
+      border: 1px solid #ffffff;
+      box-shadow: inset 0 2px 5px rgba(0, 100, 180, 0.15), 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    audio {
+      width: 100%;
+      height: 36px;
+      display: block;
+      outline: none;
     }
   </style>
 </head>
 <body>
 
-  <div class="tarjeta">
-    <h1>CANcion inentendible</h1>
-    <p>Basura de cancion que yo hice</p>
+  <div class="burbuja b1"></div>
+  <div class="burbuja b2"></div>
+  <div class="burbuja b3"></div>
+  <div class="burbuja b4"></div>
+
+  <div class="ventana-aero">
+    <div class="barra-titulo">Windows Media Player - Aero Edition</div>
     
-    <audio controls>
-      <source src="CANcion%20inentendible%20.mp3" type="audio/mpeg">
-      Tu navegador no soporta el reproductor de audio.
-    </audio>
+    <div class="caratula-contenedor">
+      <img src="./icono.png" alt="Portada">
+    </div>
+
+    <h1>CANcion inentendible</h1>
+    <p>Tema original compuesto por mí</p>
+
+    <div class="caja-audio">
+      <audio controls>
+        <source src="CANcion%20inentendible%20.mp3" type="audio/mpeg">
+        Tu navegador no soporta el reproductor de audio.
+      </audio>
+    </div>
   </div>
 
 </body>
