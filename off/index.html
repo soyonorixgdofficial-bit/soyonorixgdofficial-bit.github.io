@@ -368,6 +368,11 @@
       document.getElementById('subject-row').style.display = 'flex';
     }
 
+    // Convierte lo escrito por usuarios en texto plano (evita XSS)
+    function escapeHtml(text) {
+      return String(text ?? '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
     function formatText(text) {
       const escaped = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       return escaped.split('\n').map(line => {
@@ -391,7 +396,7 @@
         alert('Escribe un comentario antes de publicar.');
         return;
       }
-      if (/http:\/\/|https:\/\/|www\./i.test(content)) {
+      if (/http:\/\/|https:\/\/|www\./i.test([name, subject, content].join(' '))) {
         alert('Por seguridad, no se permiten enlaces externos en este textboard.');
         return;
       }
@@ -456,7 +461,7 @@
           return `
             <div class="reply">
               <div class="post-header">
-                <span class="author">${r.name}</span> 
+                <span class="author">${escapeHtml(r.name)}</span> 
                 <span class="date">${rDate}</span> 
                 <a class="post-no" onclick="setReply(${t.id}, ${r.id})">No.${r.id}</a>
               </div>
@@ -469,8 +474,8 @@
           <div class="thread">
             <div class="op-post">
               <div class="post-header">
-                <span class="subject">${t.subject}</span> 
-                <span class="author">${t.name}</span> 
+                <span class="subject">${escapeHtml(t.subject)}</span> 
+                <span class="author">${escapeHtml(t.name)}</span> 
                 <span class="date">${dateStr}</span> 
                 <a class="post-no" onclick="setReply(${t.id}, ${t.id})">No.${t.id}</a>
                 <a class="reply-btn" onclick="setReply(${t.id}, ${t.id})">💬 Responder</a>
