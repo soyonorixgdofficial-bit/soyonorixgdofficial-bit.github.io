@@ -263,17 +263,17 @@
   <div class="main-wrapper">
     <nav class="navbar">
       <div class="nav-links">
-        <a class="nav-pill active" id="tab-gd" onclick="changeBoard('gd')">/gd/ • Geometry Dash</a>
-        <a class="nav-pill" id="tab-tech" onclick="changeBoard('tech')">/tech/ • Tecnología</a>
-        <a class="nav-pill" id="tab-music" onclick="changeBoard('music')">/music/ • Música</a>
-        <a class="nav-pill" id="tab-off" onclick="changeBoard('off')">/off/ • Charla General</a>
+        <a href="../gd/" class="nav-pill" id="tab-gd">/gd/ • Geometry Dash</a>
+        <a href="../tech/" class="nav-pill" id="tab-tech">/tech/ • Tecnología</a>
+        <a href="../music/" class="nav-pill" id="tab-music">/music/ • Música</a>
+        <a href="../off/" class="nav-pill" id="tab-off">/off/ • Charla General</a>
       </div>
       <a href="../" class="nav-pill nav-home">🏠 Portada</a>
     </nav>
 
     <header>
       <h1 id="board-title">/gd/ • Geometry Dash</h1>
-      <div class="subtitle">✨ Foro Que Hice Vibecodeando ✨</div>
+      <div class="subtitle">🌿 Foro Que Hice Vibecodeando 🌿</div>
     </header>
 
     <div class="post-form-window">
@@ -311,11 +311,16 @@
   </div>
 
   <script>
-    const SUPABASE_URL = 'https://bdqmqntreriibvnhlgxn.supabase.co';
+    const SUPABASE_URL = 'https://' + 'bdqmqntreriibvnhlgxn' + '.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_6PLxj0XtTY6XDVm4W7BZ7A_J6N5DiT5';
     let db = null;
-    let currentBoard = 'gd';
     let currentReplyThread = null;
+
+    // Detectar automáticamente en qué carpeta estamos (gd, tech, music u off)
+    const pathParts = window.location.pathname.split('/').filter(Boolean);
+    const detectedBoard = pathParts[pathParts.length - 1];
+    const validBoards = ['gd', 'tech', 'music', 'off'];
+    const currentBoard = validBoards.includes(detectedBoard) ? detectedBoard : 'gd';
 
     const boardNames = {
       'gd': '/gd/ • Geometry Dash',
@@ -324,10 +329,15 @@
       'off': '/off/ • Charla General'
     };
 
-    // Cargar librería Supabase de forma segura
+    // Ajustar título y pestaña activa al cargar
+    document.getElementById('board-title').innerText = boardNames[currentBoard];
+    document.title = boardNames[currentBoard] + ' • Textboard';
+    const activeTab = document.getElementById('tab-' + currentBoard);
+    if (activeTab) activeTab.classList.add('active');
+
     function initApp() {
       const script = document.createElement('script');
-      script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+      script.src = 'https://' + 'cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
       script.onload = function() {
         db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         loadThreads();
@@ -337,16 +347,6 @@
           '<div class="empty-msg">⚠️ No se pudo cargar la librería de conexión. Comprueba si tienes algún bloqueador de scripts activo.</div>';
       };
       document.head.appendChild(script);
-    }
-
-    function changeBoard(board) {
-      currentBoard = board;
-      document.getElementById('board-title').innerText = boardNames[board];
-      document.querySelectorAll('.nav-pill').forEach(el => el.classList.remove('active'));
-      const activeTab = document.getElementById('tab-' + board);
-      if (activeTab) activeTab.classList.add('active');
-      cancelReply();
-      loadThreads();
     }
 
     function setReply(threadId, postNo) {
@@ -487,4 +487,3 @@
   </script>
 </body>
 </html>
-
