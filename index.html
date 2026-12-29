@@ -79,6 +79,13 @@
     .win-btn.close {
       width: 36px;
       background: linear-gradient(180deg, #ff9b9b 0%, #e84343 50%, #c91818 100%);
+      cursor: pointer;
+      text-decoration: none;
+      transition: filter 0.15s ease, box-shadow 0.15s ease;
+    }
+    .win-btn.close:hover {
+      filter: brightness(1.15);
+      box-shadow: 0 0 8px rgba(255, 60, 60, 0.85);
     }
 
     .window-body {
@@ -245,7 +252,7 @@
       <div class="window-controls">
         <span class="win-btn"></span>
         <span class="win-btn"></span>
-        <span class="win-btn close"></span>
+        <a href="bluelabel/" class="win-btn close" title="Cerrar"></a>
       </div>
     </div>
 
@@ -305,7 +312,7 @@
   </div>
 
   <div class="footer-note">
-    Idea por Onorix. Programado por Google Modo IA
+    Idea por Onorix. Programado por Google Modo IA.
   </div>
 
   <script>
