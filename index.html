@@ -202,6 +202,7 @@
         0 8px 20px rgba(34, 155, 12, 0.45),
         inset 0 2px 3px rgba(255, 255, 255, 0.9),
         0 0 0 2px #2a9c11;
+      cursor: pointer;
       transition: all 0.2s ease;
     }
     .btn-aero-enter:hover {
@@ -298,14 +299,22 @@
       </div>
 
       <div class="cta-container">
-        <a href="gd/" class="btn-aero-enter">Entrar al Foro &rarr;</a>
+        <button type="button" onclick="irATableroAleatorio()" class="btn-aero-enter">🎲 Tablero Aleatorio &rarr;</button>
       </div>
     </div>
   </div>
 
   <div class="footer-note">
-    Textboard Anónimo • 100% Libre de Imágenes y Rastreo
+    Idea por Onorix. Programado por Google Modo IA
   </div>
+
+  <script>
+    function irATableroAleatorio() {
+      const tableros = ['gd/', 'tech/', 'music/', 'off/'];
+      const elegido = tableros[Math.floor(Math.random() * tableros.length)];
+      window.location.href = elegido;
+    }
+  </script>
 
 </body>
 </html>
