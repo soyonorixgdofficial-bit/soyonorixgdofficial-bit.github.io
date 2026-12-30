@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Textboard • Foro Frutiger Aero</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 15px 50px 15px;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 14px;
+      color: #0b253c;
+      background: 
+        radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 35%),
+        radial-gradient(circle at 85% 10%, rgba(164, 244, 255, 0.65) 0%, rgba(164, 244, 255, 0) 40%),
+        linear-gradient(180deg, #1b88e5 0%, #5bc5f2 45%, #a8eb8d 85%, #4eb82e 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.85), rgba(255,255,255,0.15) 55%, rgba(0,180,255,0.25) 100%);
+      box-shadow: inset 0 0 15px rgba(255,255,255,0.85), 0 8px 25px rgba(0, 75, 135, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 130px; height: 130px; top: 10%; left: 4%; }
+    .orb-2 { width: 85px; height: 85px; top: 68%; left: 7%; }
+    .orb-3 { width: 160px; height: 160px; bottom: 6%; right: 4%; }
+
+    .main-wrapper { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; }
+
+    .navbar {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(215, 242, 255, 0.7) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(0, 55, 105, 0.2), inset 0 1px 0 #fff;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .nav-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #d4eeff 100%);
+      border: 1px solid #82ccf5;
+      color: #004e8c;
+      font-weight: 600;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgba(0, 85, 150, 0.12);
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover, .nav-pill.active {
+      background: linear-gradient(180deg, #7ed2ff 0%, #2b9ae8 50%, #1782d1 51%, #38b0ff 100%);
+      color: #ffffff;
+      border-color: #126eb5;
+      text-shadow: 0 1px 2px rgba(0, 45, 90, 0.6);
+    }
+    .nav-home {
+      background: linear-gradient(180deg, #e8ffdf 0%, #b5f2a2 100%);
+      border-color: #62c445;
+      color: #195e06;
+    }
+    .nav-home:hover {
+      background: linear-gradient(180deg, #8ef261 0%, #3ec21b 50%, #28a308 51%, #57db32 100%);
+      color: #ffffff;
+      border-color: #1f8206;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.75) 0%, rgba(230,248,255,0.6) 100%);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.85);
+      border-radius: 9px;
+      padding: 16px;
+      box-shadow: 0 8px 22px rgba(0, 55, 105, 0.18);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      background: linear-gradient(180deg, #004e9c 0%, #008ee6 55%, #00b87a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 2px rgba(0, 95, 180, 0.2));
+    }
+    .subtitle { color: #1b4d78; font-size: 12.5px; font-weight: 600; margin-top: 4px; }
+
+    .post-form-window {
+      max-width: 560px;
+      margin: 0 auto 28px auto;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(220, 245, 255, 0.65) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 9px;
+      box-shadow: 0 10px 28px rgba(0, 50, 95, 0.25), inset 0 1px 0 #fff;
+      overflow: hidden;
+    }
+    .form-title-bar {
+      background: linear-gradient(180deg, #7ed2ff 0%, #3aa8f2 49%, #1f8ee0 51%, #38b0ff 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 14px;
+      text-shadow: 0 1px 2px rgba(0, 55, 110, 0.65);
+      border-bottom: 1px solid #1675bd;
+    }
+    .form-body { padding: 14px 16px; background: rgba(255, 255, 255, 0.75); }
+    .form-row { display: flex; margin-bottom: 8px; align-items: stretch; }
+    .form-label {
+      width: 95px;
+      background: linear-gradient(180deg, #e3f5ff 0%, #bce6ff 100%);
+      color: #083d6b;
+      font-weight: 700;
+      padding: 6px 8px;
+      border: 1px solid #82ccf5;
+      border-radius: 4px 0 0 4px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+    }
+    .form-input { flex: 1; }
+    input[type="text"], textarea {
+      width: 100%;
+      border: 1px solid #82ccf5;
+      border-left: none;
+      border-radius: 0 4px 4px 0;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #0b253c;
+      outline: none;
+    }
+    input[type="text"]:focus, textarea:focus {
+      background: #ffffff;
+      box-shadow: inset 0 0 4px rgba(0, 150, 255, 0.35);
+    }
+    textarea { height: 90px; resize: vertical; }
+
+    .btn-post {
+      padding: 7px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 60, 15, 0.7);
+      border-radius: 10px;
+      border: 1px solid #ffffff;
+      background: linear-gradient(180deg, #98f56c 0%, #48c928 49%, #2aa310 51%, #5be038 100%);
+      box-shadow: 0 4px 10px rgba(34, 155, 12, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 0 0 1px #2a9c11;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .btn-post:hover {
+      transform: scale(1.03);
+      background: linear-gradient(180deg, #b0ff8a 0%, #55db35 49%, #34b818 51%, #72f051 100%);
+    }
+    .rules {
+      font-size: 11.5px;
+      color: #2c587d;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #9ad3f5;
+    }
+
+    .thread {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(235, 249, 255, 0.82) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 9px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(0, 55, 105, 0.18), inset 0 1px 0 #fff;
+    }
+    .op-post { margin-bottom: 12px; }
+    .reply {
+      background: linear-gradient(180deg, rgba(230, 246, 255, 0.9) 0%, rgba(208, 236, 252, 0.85) 100%);
+      border: 1px solid #96d1f5;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 8px 0 8px 24px;
+      box-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(0, 85, 145, 0.08);
+    }
+    .post-header {
+      font-size: 13px;
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(130, 195, 235, 0.4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .subject { color: #004b8d; font-weight: 700; font-size: 15px; }
+    .author {
+      color: #167a11;
+      font-weight: 700;
+      background: rgba(215, 252, 205, 0.7);
+      padding: 1px 7px;
+      border-radius: 6px;
+      border: 1px solid #9be38d;
+    }
+    .date { color: #4a6f8f; font-size: 12px; }
+    .post-no { color: #005fa3; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .post-no:hover { color: #0088ee; text-decoration: underline; }
+    .reply-btn {
+      margin-left: auto;
+      background: linear-gradient(180deg, #ffffff 0%, #d4eeff 100%);
+      border: 1px solid #82ccf5;
+      border-radius: 8px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #005294;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .reply-btn:hover {
+      background: linear-gradient(180deg, #e0ffdb 0%, #b0f0a1 100%);
+      border-color: #5cc443;
+      color: #175c06;
+    }
+    .post-content { white-space: pre-wrap; word-wrap: break-word; line-height: 1.5; color: #0c263d; }
+    .quote { color: #2b8a15; font-weight: 500; }
+    .ref { color: #0066cc; font-weight: 600; text-decoration: underline; }
+    .empty-msg {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid #9ad3f5;
+      border-radius: 8px;
+      padding: 25px;
+      color: #1b4d78;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="main-wrapper">
+    <nav class="navbar">
+      <div class="nav-links">
+        <a href="../gd/" class="nav-pill" id="tab-gd">/gd/ • Geometry Dash</a>
+        <a href="../tech/" class="nav-pill" id="tab-tech">/tech/ • Tecnología</a>
+        <a href="../music/" class="nav-pill" id="tab-music">/music/ • Música</a>
+        <a href="../off/" class="nav-pill" id="tab-off">/off/ • Charla General</a>
+      </div>
+      <a href="../" class="nav-pill nav-home">🏠 Portada</a>
+    </nav>
+
+    <header>
+      <h1 id="board-title">/gd/ • Geometry Dash</h1>
+      <div class="subtitle">🌿 Foro Que Hice Vibecodeando 🌿</div>
+    </header>
+
+    <div class="post-form-window">
+      <div class="form-title-bar" id="form-window-title">✏️ Crear un nuevo hilo</div>
+      <div class="form-body">
+        <div id="replying-banner" style="display:none; background:linear-gradient(180deg, #fffbe0, #fff2a6); padding:6px 10px; margin-bottom:10px; border:1px solid #e0c236; border-radius:5px; font-size:12.5px; color:#5e4b00;">
+          Respondiendo al hilo <b>#<span id="replying-id"></span></b>
+          <a onclick="cancelReply()" style="float:right; color:#c91818; font-weight:bold; cursor:pointer;">[✕ Cancelar]</a>
+        </div>
+        <div class="form-row">
+          <div class="form-label">Nombre</div>
+          <div class="form-input"><input type="text" id="name" maxlength="50" placeholder="Anónimo"></div>
+        </div>
+        <div class="form-row" id="subject-row">
+          <div class="form-label">Asunto</div>
+          <div class="form-input"><input type="text" id="subject" maxlength="100" placeholder="Título del tema"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-label">Mensaje</div>
+          <div class="form-input"><div id="contador" style="text-align:right;font-size:12px;font-weight:700;padding:4px 10px;color:#083d6b;background:linear-gradient(180deg,#f4fbff 0%,#cdeaff 100%);border:1px solid #82ccf5;border-left:none;border-bottom:none;border-radius:0 4px 0 0;box-shadow:inset 0 1px 0 #fff">0/1500</div><textarea style="display:block;border-radius:0 0 4px 0" id="content" maxlength="1500" placeholder="Escribe tu mensaje aquí (máx. 1500 caracteres, sin enlaces externos)..."></textarea></div>
+        </div>
+        <div style="text-align: right; margin-top: 8px;">
+          <button type="button" class="btn-post" id="btn-submit" onclick="submitPost()">Publicar Mensaje</button>
+        </div>
+        <div class="rules">
+          💧 <b>Texto puro:</b> No se permiten imágenes ni enlaces externos.<br>
+          🌿 Usa <b>&gt;texto</b> para citar en verde y <b>&gt;&gt;numero</b> para responder a un post.
+        </div>
+      </div>
+    </div>
+
+    <div id="threads-container">
+      <div class="empty-msg">Conectando con el tablón...</div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://bdqmqntreriibvnhlgxn.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_6PLxj0XtTY6XDVm4W7BZ7A_J6N5DiT5';
+    let db = null;
+    let currentReplyThread = null;
+
+    // Detectar automáticamente en qué carpeta estamos (gd, tech, music u off)
+    const pathParts = window.location.pathname.split('/').filter(Boolean);
+    const detectedBoard = pathParts[pathParts.length - 1];
+    const validBoards = ['gd', 'tech', 'music', 'off'];
+    const currentBoard = validBoards.includes(detectedBoard) ? detectedBoard : 'gd';
+
+    const boardNames = {
+      'gd': '/gd/ • Geometry Dash',
+      'tech': '/tech/ • Tecnología',
+      'music': '/music/ • Música',
+      'off': '/off/ • Charla General'
+    };
+
+    // Ajustar título y pestaña activa al cargar
+    document.getElementById('board-title').innerText = boardNames[currentBoard];
+    document.title = boardNames[currentBoard] + ' • Textboard';
+    const activeTab = document.getElementById('tab-' + currentBoard);
+    if (activeTab) activeTab.classList.add('active');
+
+    function initApp() {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+      script.onload = function() {
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        loadThreads();
+      };
+      script.onerror = function() {
+        document.getElementById('threads-container').innerHTML = 
+          '<div class="empty-msg">⚠️ No se pudo cargar la librería de conexión. Comprueba si tienes algún bloqueador de scripts activo.</div>';
+      };
+      document.head.appendChild(script);
+    }
+
+    function setReply(threadId, postNo) {
+      currentReplyThread = threadId;
+      document.getElementById('form-window-title').innerText = '💬 Responder al hilo #' + threadId;
+      document.getElementById('replying-banner').style.display = 'block';
+      document.getElementById('replying-id').innerText = threadId;
+      document.getElementById('subject-row').style.display = 'none';
+      const box = document.getElementById('content');
+      box.value += `>>${postNo}\n`;
+      box.focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelReply() {
+      currentReplyThread = null;
+      document.getElementById('form-window-title').innerText = '✏️ Crear un nuevo hilo';
+      document.getElementById('replying-banner').style.display = 'none';
+      document.getElementById('subject-row').style.display = 'flex';
+    }
+
+    // Convierte lo escrito por usuarios en texto plano (evita XSS)
+    function escapeHtml(text) {
+      return String(text ?? '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function formatText(text) {
+      const escaped = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return escaped.split('\n').map(line => {
+        if (line.startsWith('&gt;&gt;')) return `<span class="ref">${line}</span>`;
+        if (line.startsWith('&gt;')) return `<span class="quote">${line}</span>`;
+        return line;
+      }).join('\n');
+    }
+
+    async function submitPost() {
+      if (!db) {
+        alert('Aún se está conectando con la base de datos, espera un segundo y vuelve a darle.');
+        return;
+      }
+
+      const name = document.getElementById('name').value.trim() || 'Anónimo';
+      const subject = document.getElementById('subject').value.trim();
+      const content = document.getElementById('content').value.trim();
+
+      if (!content) {
+        alert('Escribe un comentario antes de publicar.');
+        return;
+      }
+      if (/http:\/\/|https:\/\/|www\./i.test([name, subject, content].join(' '))) {
+        alert('Por seguridad, no se permiten enlaces externos en este textboard.');
+        return;
+      }
+
+      const btn = document.getElementById('btn-submit');
+      btn.disabled = true;
+      btn.innerText = 'Publicando...';
+
+      const payload = {
+        board: currentBoard,
+        thread_id: currentReplyThread,
+        name: name,
+        subject: currentReplyThread ? null : (subject || 'Sin asunto'),
+        content: content
+      };
+
+      const { error } = await db.from('posts').insert([payload]);
+      
+      btn.disabled = false;
+      btn.innerText = 'Publicar Mensaje';
+
+      if (error) {
+        alert('Error al publicar: ' + error.message);
+      } else {
+        document.getElementById('content').value = '';
+        document.getElementById('contador').textContent = '0/1500';
+        document.getElementById('subject').value = '';
+        cancelReply();
+        loadThreads();
+      }
+    }
+
+    async function loadThreads() {
+      if (!db) return;
+      const container = document.getElementById('threads-container');
+      container.innerHTML = '<div class="empty-msg">Cargando hilos...</div>';
+
+      const { data: posts, error } = await db
+        .from('posts')
+        .select('*')
+        .eq('board', currentBoard)
+        .order('created_at', { ascending: true });
+
+      if (error) {
+        container.innerHTML = '<div class="empty-msg">⚠️ Error de base de datos: ' + error.message + '</div>';
+        return;
+      }
+
+      const threads = posts.filter(p => p.thread_id === null).reverse();
+      const replies = posts.filter(p => p.thread_id !== null);
+
+      if (threads.length === 0) {
+        container.innerHTML = '<div class="empty-msg">💧 No hay hilos en este tablero todavía. ¡Sé el primero en abrir uno!</div>';
+        return;
+      }
+
+      container.innerHTML = threads.map(t => {
+        const threadReplies = replies.filter(r => r.thread_id === t.id);
+        const dateStr = new Date(t.created_at).toLocaleString('es-ES');
+
+        const repliesHtml = threadReplies.map(r => {
+          const rDate = new Date(r.created_at).toLocaleString('es-ES');
+          return `
+            <div class="reply">
+              <div class="post-header">
+                <span class="author">${escapeHtml(r.name)}</span> 
+                <span class="date">${rDate}</span> 
+                <a class="post-no" onclick="setReply(${t.id}, ${r.id})">No.${r.id}</a>
+              </div>
+              <div class="post-content">${formatText(r.content)}</div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="thread">
+            <div class="op-post">
+              <div class="post-header">
+                <span class="subject">${escapeHtml(t.subject)}</span> 
+                <span class="author">${escapeHtml(t.name)}</span> 
+                <span class="date">${dateStr}</span> 
+                <a class="post-no" onclick="setReply(${t.id}, ${t.id})">No.${t.id}</a>
+                <a class="reply-btn" onclick="setReply(${t.id}, ${t.id})">💬 Responder</a>
+              </div>
+              <div class="post-content">${formatText(t.content)}</div>
+            </div>
+            ${repliesHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    initApp();
+  
+    document.getElementById('content').addEventListener('input', function () {
+      document.getElementById('contador').textContent = this.value.length + '/1500';
+    });
+  </script>
+</body>
+</html>
